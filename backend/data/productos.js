@@ -1,11 +1,6 @@
 /**
- * Catálogo de productos — Hermanos Jota
- * Array de objetos en JS puro. No hay backend: esto simula la fuente de datos
- * que en productos.html se "carga" de forma asíncrona (ver js/catalog.js).
- *
- * "fabricacion" es una lista ordenada de pares { label, value } — cada producto
- * tiene sus propios atributos (no todos comparten el mismo esquema), así que se
- * renderiza dinámicamente en producto.html en vez de usar campos fijos.
+ * Datos semilla iniciales del catálogo de productos.
+ * Utilizados por `backend/seed.js` para poblar MongoDB.
  */
 const PRODUCTS = [
 {

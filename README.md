@@ -282,4 +282,4 @@ client/src/
 
 ## Versión anterior (Sprint 1 y 2)
 
-Los archivos de la raíz (`index.html`, `productos.html`, `producto.html`, `carrito.html`, `contacto.html`, `css/` y `js/`) corresponden a la primera versión del proyecto desarrollada exclusivamente con HTML, CSS y JavaScript sin frameworks. Se conservan en el repositorio como referencia histórica de la evolución del proyecto.
+La primera versión del proyecto (HTML, CSS y JavaScript sin frameworks) fue removida de la raíz como parte de la limpieza y estandarización del repositorio, y se conserva como referencia histórica en el tag [`pre-refactor`](../../releases/tag/pre-refactor).

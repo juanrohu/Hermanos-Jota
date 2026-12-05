@@ -18,7 +18,6 @@ app.use(logger);
 app.use(express.json());
 
 // Registrar rutas
-// En /api (y no en /) porque en Vercel la raíz del sitio la sirve el frontend
 app.get("/api", (req, res) => {
   res.send("Este es la API de Hermanos Jota");
 });
@@ -70,8 +69,7 @@ async function startServer() {
   }
 }
 
-// Con "npm start" / "npm run dev" se levanta el servidor normalmente.
-// En Vercel no se llama a listen: el servicio "backend" (vercel.json) ejecuta la app exportada.
+// Solo levanta el servidor si se ejecuta directamente (permite importar `app` en tests)
 if (require.main === module) {
   startServer();
 }

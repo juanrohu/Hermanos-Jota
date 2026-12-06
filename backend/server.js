@@ -4,10 +4,10 @@ const express = require("express");
 const cors = require("cors");
 const logger = require("./middlewares/logger");
 const conectarDB = require("./utils/db");
-const productosRoutes = require("./routes/productos-routes");
-const categoriasRoutes = require("./routes/categorias");
-const usuariosRoutes = require("./routes/usuarios");
-const pedidosRoutes = require("./routes/pedidos");
+const productosRoutes = require("./routes/productosRoutes");
+const categoriasRoutes = require("./routes/categoriasRoutes");
+const usuariosRoutes = require("./routes/usuariosRoutes");
+const pedidosRoutes = require("./routes/pedidosRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 4000;

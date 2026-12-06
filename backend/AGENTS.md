@@ -22,7 +22,7 @@ El frontend (React, en /client) consume esta API.
 - Códigos: 200 ok · 201 creado · 400 datos inválidos o id mal formado ·
   404 id con formato válido que no existe · 409 duplicado · 500 error del servidor.
 - Los errores de Mongoose los traduce el manejador de errores central de `server.js` (ValidationError → 400, CastError → 400, código 11000 → 409). No dupliques esa lógica en los controllers ni en las rutas.
-- Nombres de campos en español, como el modelo Product: nombre, descripcion, precio, stock, imagenUrl.
+- Nombres de campos en español, como el modelo Producto: nombre, descripcion, precio, stock, imagenUrl.
 
 ## Límites negativos (lo que NO hay que hacer)
 - NO usar try/catch en las rutas: Express 5 manda solo los errores de rutas async al manejador.

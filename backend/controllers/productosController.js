@@ -1,4 +1,4 @@
-const Product = require("../models/Products");
+const Producto = require("../models/Producto");
 const Categoria = require("../models/Categoria");
 
 const ID_VALIDO = /^[0-9a-fA-F]{24}$/;
@@ -25,7 +25,7 @@ async function resolverCategoria(valor) {
 }
 
 // GET /api/productos
-exports.getProducts = async (req, res) => {
+exports.obtenerProductos = async (req, res) => {
   const filtro = {};
 
   if (req.query.categoria !== undefined) {
@@ -38,15 +38,15 @@ exports.getProducts = async (req, res) => {
     filtro.categoria = categoria._id;
   }
 
-  const productos = await Product.find(filtro)
+  const productos = await Producto.find(filtro)
     .populate("categoria", "nombre");
 
   res.status(200).json(productos);
 };
 
 // GET /api/productos/:id
-exports.getProductById = async (req, res) => {
-  const producto = await Product.findById(req.params.id)
+exports.obtenerProductoPorId = async (req, res) => {
+  const producto = await Producto.findById(req.params.id)
     .populate("categoria", "nombre");
 
   if (!producto) {
@@ -59,7 +59,7 @@ exports.getProductById = async (req, res) => {
 };
 
 // POST /api/productos
-exports.createProduct = async (req, res) => {
+exports.crearProducto = async (req, res) => {
   const { categoria, ...datosProducto } = req.body || {};
 
   if (categoria !== undefined) {
@@ -74,14 +74,14 @@ exports.createProduct = async (req, res) => {
     datosProducto.categoria = categoriaEncontrada._id;
   }
 
-  const producto = await Product.create(datosProducto);
+  const producto = await Producto.create(datosProducto);
   await producto.populate("categoria", "nombre");
 
   res.status(201).json(producto);
 };
 
 // PUT /api/productos/:id
-exports.updateProduct = async (req, res) => {
+exports.actualizarProducto = async (req, res) => {
   const datosActualizados = { ...(req.body || {}) };
 
   if (datosActualizados.categoria !== undefined) {
@@ -98,7 +98,7 @@ exports.updateProduct = async (req, res) => {
     datosActualizados.categoria = categoriaEncontrada._id;
   }
 
-  const producto = await Product.findByIdAndUpdate(
+  const producto = await Producto.findByIdAndUpdate(
     req.params.id,
     datosActualizados,
     {
@@ -117,8 +117,8 @@ exports.updateProduct = async (req, res) => {
 };
 
 // DELETE /api/productos/:id
-exports.deleteProduct = async (req, res) => {
-  const producto = await Product.findByIdAndDelete(req.params.id);
+exports.eliminarProducto = async (req, res) => {
+  const producto = await Producto.findByIdAndDelete(req.params.id);
 
   if (!producto) {
     return res.status(404).json({

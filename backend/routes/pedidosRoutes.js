@@ -1,7 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Pedido = require("../models/Pedido");
-const Product = require("../models/Products");
+const Producto = require("../models/Producto");
 const { verificarToken } = require("../middlewares/auth");
 
 const router = express.Router();
@@ -59,7 +59,7 @@ router.post("/", async (req, res) => {
   // Mongo deshace los descuentos ya hechos y no queda ningún pedido a medias.
   // Los errores lanzados acá llegan al manejador central con su status.
   const pedido = await mongoose.connection.transaction(async (session) => {
-    const productos = await Product.find({ _id: { $in: ids } }).session(session);
+    const productos = await Producto.find({ _id: { $in: ids } }).session(session);
 
     if (productos.length !== ids.length) {
       throw crearError(400, "Alguno de los productos ya no existe");
@@ -69,7 +69,7 @@ router.post("/", async (req, res) => {
       const cantidad = cantidades.get(String(producto._id));
 
       // Descuenta solo si alcanza: la condición y el descuento van en la misma operación.
-      const resultado = await Product.updateOne(
+      const resultado = await Producto.updateOne(
         { _id: producto._id, stock: { $gte: cantidad } },
         { $inc: { stock: -cantidad } },
         { session }

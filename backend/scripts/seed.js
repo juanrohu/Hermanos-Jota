@@ -1,9 +1,9 @@
 const mongoose = require('mongoose');
-const Producto = require('./models/Producto');
-const Categoria = require('./models/Categoria');
-const Usuario = require('./models/Usuario');
+const Producto = require('../models/Producto');
+const Categoria = require('../models/Categoria');
+const Usuario = require('../models/Usuario');
 const bcrypt = require('bcrypt');
-const productos = require('./data/productos');
+const productos = require('../data/productos');
 
 async function seed() {
 await mongoose.connect(process.env.MONGO_URI);

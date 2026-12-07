@@ -2,7 +2,7 @@
 // A diferencia de "npm run seed", no borra nada: solo actualiza imagenUrl.
 // Uso (desde /backend, con MONGO_URI en .env): npm run imagenes:webp
 const mongoose = require('mongoose');
-const Producto = require('./models/Producto');
+const Producto = require('../models/Producto');
 
 async function pasarAWebp() {
     await mongoose.connect(process.env.MONGO_URI);

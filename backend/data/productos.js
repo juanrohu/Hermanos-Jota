@@ -1,6 +1,6 @@
 /**
  * Datos semilla iniciales del catálogo de productos.
- * Utilizados por `backend/seed.js` para poblar MongoDB.
+ * Utilizados por `backend/scripts/seed.js` para poblar MongoDB.
  */
 const PRODUCTS = [
 {

@@ -14,7 +14,7 @@ El frontend (React, en /client) consume esta API.
 - `db.js`: conexión a MongoDB.
 - `models/`: un archivo por modelo en singular.
 - `routes/`: solo definición de endpoints y middlewares.
-- `controller/`: lógica de cada recurso (nunca en routes/ ni server.js).
+- `controllers/`: lógica de cada recurso (nunca en routes/ ni server.js).
 
 ## Reglas de la API
 - Rutas bajo `/api/<recurso-en-plural>`.

@@ -16,7 +16,8 @@ const usuarioSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: [true, "La contraseña es obligatoria"]
+      required: [true, "La contraseña es obligatoria"],
+      select: false
     },
     rol: {
       type: String,

@@ -17,14 +17,15 @@ El frontend (React, en /client) consume esta API.
 - `scripts/`: scripts CLI standalone (`seed.js`, `imagenes-a-webp.js`).
 - `models/`: un archivo por modelo en singular.
 - `routes/`: solo definición de endpoints y middlewares.
-- `controllers/`: lógica de cada recurso (nunca en `routes/`, `app.js` ni `server.js`).
+- `controllers/`: lógica HTTP de cada recurso (nunca en `routes/`, `app.js` ni `server.js`); delega transacciones u operaciones complejas a `services/`.
+- `services/`: lógica de negocio compleja y transacciones multi-modelo, desacoplada de `req`/`res`.
 
 ## Reglas de la API
 - Rutas bajo `/api/<recurso-en-plural>`.
 - Errores SIEMPRE con la forma `{ "error": "mensaje en español" }`.
 - Códigos: 200 ok · 201 creado · 400 datos inválidos o id mal formado ·
   404 id con formato válido que no existe · 409 duplicado · 500 error del servidor.
-- Los errores de Mongoose los traduce el manejador de errores central de `middlewares/errorHandler.js` (ValidationError → 400, CastError → 400, código 11000 → 409). No dupliques esa lógica en los controllers ni en las rutas.
+- Los errores de Mongoose los traduce el manejador de errores central de `middlewares/errorHandler.js` (ValidationError → 400, CastError → 400, código 11000 → 409). No dupliques esa lógica en los controllers, services ni rutas.
 - Nombres de campos en español, como el modelo Producto: nombre, descripcion, precio, stock, imagenUrl.
 
 ## Límites negativos (lo que NO hay que hacer)

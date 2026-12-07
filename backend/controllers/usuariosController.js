@@ -1,21 +1,8 @@
-const express = require("express");
+const Usuario = require("../models/Usuario");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const Usuario = require("../models/Usuario");
-const { verificarToken } = require("../middlewares/auth");
 
-const router = express.Router();
-
-function datosPublicosUsuario(usuario) {
-  return {
-    _id: usuario._id,
-    nombre: usuario.nombre,
-    email: usuario.email,
-    rol: usuario.rol
-  };
-}
-
-router.post("/registro", async (req, res) => {
+const registro = async (req, res) => {
   const { nombre, email, password } = req.body || {};
 
   if (
@@ -40,9 +27,9 @@ router.post("/registro", async (req, res) => {
   });
 
   res.status(201).json(datosPublicosUsuario(usuario));
-});
+};
 
-router.post("/login", async (req, res) => {
+const login = async (req, res) => {
   const { email, password } = req.body || {};
 
   if (
@@ -56,7 +43,7 @@ router.post("/login", async (req, res) => {
     });
   }
 
-  const usuario = await Usuario.findOne({ email: email.trim().toLowerCase() });
+  const usuario = await Usuario.findOne({ email: email.trim().toLowerCase() }).select("+password");
 
   if (!usuario) {
     return res.status(401).json({
@@ -82,9 +69,9 @@ router.post("/login", async (req, res) => {
     token,
     usuario: datosPublicosUsuario(usuario)
   });
-});
+};
 
-router.get("/perfil", verificarToken, async (req, res) => {
+const perfil = async (req, res) => {
   const usuario = await Usuario.findById(req.usuario.id);
 
   if (!usuario) {
@@ -94,6 +81,15 @@ router.get("/perfil", verificarToken, async (req, res) => {
   }
 
   res.status(200).json(datosPublicosUsuario(usuario));
-});
+};
 
-module.exports = router;
+function datosPublicosUsuario(usuario) {
+  return {
+    _id: usuario._id,
+    nombre: usuario.nombre,
+    email: usuario.email,
+    rol: usuario.rol
+  };
+}
+
+module.exports = { registro, login, perfil };

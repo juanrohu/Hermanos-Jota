@@ -118,7 +118,7 @@ Se abrirá automáticamente el navegador en `http://localhost:3000`. Si el backe
 
 | Requisito | Dónde se resuelve |
 |---|---|
-| Contraseñas hasheadas con bcrypt | `backend/routes/usuarios.js` (`bcrypt.hash(password, 10)` al registrar y `bcrypt.compare` al loguear); el modelo solo guarda el hash |
+| Contraseñas hasheadas con bcrypt | `backend/controllers/usuariosController.js` (`bcrypt.hash(password, 10)` al registrar y `bcrypt.compare` al loguear); el modelo `Usuario.js` guarda solo el hash con `select: false` |
 | Autenticación con JWT | `POST /api/usuarios/login` firma un token `{ id, rol }` con `JWT_SECRET` y vencimiento de 1 hora |
 | Middleware de verificación de JWT | `backend/middlewares/auth.js` (`verificarToken` y `soloAdmin`), aplicado a `/api/pedidos`, `/api/usuarios/perfil` y a las escrituras de `/api/productos` |
 | Registro (`/registro`) y Login (`/login`) | `client/src/pages/Registro` y `client/src/pages/Login`, conectados a la API mediante `services/api.js` |
@@ -168,9 +168,9 @@ Cada petición recibida se registra en consola a través del middleware de loggi
 
 ### Modelos de datos (Mongoose)
 
-- **`Product` (`backend/models/Products.js`):** `nombre` (String, obligatorio), `categoria` (String / ref Categoria, obligatorio), `precio` (Number, obligatorio, `min: 0`), `stock` (Number, `default: 0`), `imagenUrl` (String), `descripcion` (String), `destacado` (Boolean) y `fabricacion` (`[{ label, value }]`).
-- **`Categoria` (`backend/models/Categoria.js`):** `nombre` (String, único, obligatorio) y `descripcion` (String).
-- **`Usuario` (`backend/models/Usuario.js`):** `nombre` (String, obligatorio), `email` (String, único, obligatorio), `password` (String, con hash seguro) y `rol` (String, enum `cliente` o `admin`).
+- **`Producto` (`backend/models/Producto.js`):** `nombre` (String, obligatorio), `categoria` (ObjectId / ref `Categoria`), `precio` (Number, obligatorio, `min: 0`), `stock` (Number, `default: 0`), `imagenUrl` (String), `descripcion` (String), `destacado` (Boolean) y `fabricacion` (`[{ label, value }]`).
+- **`Categoria` (`backend/models/Categoria.js`):** `nombre` (String, único, obligatorio) y fechas (`createdAt` / `updatedAt`).
+- **`Usuario` (`backend/models/Usuario.js`):** `nombre` (String, obligatorio), `email` (String, único, obligatorio), `password` (String, con hash seguro y `select: false`) y `rol` (String, enum `cliente` o `admin`).
 - **`Pedido` (`backend/models/Pedido.js`):** referencia a `usuario`, arreglo de `items` (producto, cantidad, precio unitario), `total` calculado en servidor y fechas de creación y actualización (`createdAt` / `updatedAt`).
 
 Los errores se gestionan en un manejador centralizado que responde en formato JSON con el código de estado correspondiente (o `500` por defecto).
@@ -207,26 +207,34 @@ Los errores se gestionan en un manejador centralizado que responde en formato JS
 
 ```
 backend/
-├── server.js                      # Configuración de Express, CORS, middlewares y montaje de rutas
-├── seed.js                        # Script para poblar categorías y productos iniciales
-├── imagenes-a-webp.js             # Utilidad para optimizar imágenes a formato .webp
+├── app.js                         # Configuración de Express, CORS, middlewares, rutas y error handler
+├── server.js                      # Carga de .env, conexión a MongoDB y arranque del servidor HTTP
 ├── utils/
 │   └── db.js                      # Conexión a MongoDB Atlas vía Mongoose
+├── scripts/
+│   ├── seed.js                    # Script CLI para poblar categorías, productos y usuarios de prueba
+│   └── imagenes-a-webp.js         # Utilidad CLI para migrar URLs de imágenes a formato .webp
 ├── models/
-│   ├── Products.js                # Esquema y modelo Product
+│   ├── Producto.js                # Esquema y modelo Producto (colección "products")
 │   ├── Categoria.js               # Esquema y modelo Categoria
-│   ├── Usuario.js                 # Esquema y modelo Usuario con hash de contraseñas
+│   ├── Usuario.js                 # Esquema y modelo Usuario (password con select: false)
 │   └── Pedido.js                  # Esquema y modelo Pedido
-├── controller/
-│   └── productsController.js      # Controladores CRUD de productos (GET, POST, PUT, DELETE)
+├── controllers/
+│   ├── productosController.js     # Controladores CRUD de productos
+│   ├── categoriasController.js    # Controladores de categorías
+│   ├── usuariosController.js      # Registro, login y perfil
+│   └── pedidosController.js       # Adaptador HTTP de pedidos
+├── services/
+│   └── pedidosService.js          # Transacción ACID, descuento atómico de stock y cálculo de totales
 ├── routes/
-│   ├── productos-routes.js        # Rutas de /api/productos
-│   ├── categorias.js              # Rutas de /api/categorias
-│   ├── usuarios.js                # Rutas de /api/usuarios (registro, login, perfil)
-│   └── pedidos.js                 # Rutas de /api/pedidos
+│   ├── productosRoutes.js         # Rutas de /api/productos
+│   ├── categoriasRoutes.js        # Rutas de /api/categorias
+│   ├── usuariosRoutes.js          # Rutas de /api/usuarios
+│   └── pedidosRoutes.js           # Rutas de /api/pedidos
 ├── middlewares/
 │   ├── logger.js                  # Registro de solicitudes en consola
-│   └── auth.js                    # Middlewares verificarToken y soloAdmin
+│   ├── auth.js                    # Middlewares verificarToken y soloAdmin
+│   └── errorHandler.js            # Manejo de 404 y errores centralizados
 └── data/
     └── productos.js               # Datos semilla iniciales
 ```

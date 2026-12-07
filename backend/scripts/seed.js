@@ -1,9 +1,9 @@
 const mongoose = require('mongoose');
-const Product = require('./models/Products');
-const Categoria = require('./models/Categoria');
-const Usuario = require('./models/Usuario');
+const Producto = require('../models/Producto');
+const Categoria = require('../models/Categoria');
+const Usuario = require('../models/Usuario');
 const bcrypt = require('bcrypt');
-const productos = require('./data/productos');
+const productos = require('../data/productos');
 
 async function seed() {
 await mongoose.connect(process.env.MONGO_URI);
@@ -28,8 +28,8 @@ const documentos = productos.map(({ id, imagen, categoria, ...resto }) => ({
   categoria: categoriasPorNombre[categoria]
 }));
 
-await Product.deleteMany({});
-const creados = await Product.insertMany(documentos);
+await Producto.deleteMany({});
+const creados = await Producto.insertMany(documentos);
 console.log(`🌱 ${creados.length} productos cargados en ${mongoose.connection.name}`);
 
 // Usuarios de prueba para el login (el modelo no hashea solo: se hashea acá).

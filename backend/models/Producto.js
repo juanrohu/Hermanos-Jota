@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const productSchema = new mongoose.Schema({
+const productoSchema = new mongoose.Schema({
   nombre: {
     type: String,
     required: [true, "El nombre es obligatorio"],
@@ -45,6 +45,6 @@ const productSchema = new mongoose.Schema({
 }, 
 { timestamps: true });
 
-const Product = mongoose.model("Product", productSchema);
+const Producto = mongoose.model("Producto", productoSchema, "products");
 
-module.exports = Product;
+module.exports = Producto;

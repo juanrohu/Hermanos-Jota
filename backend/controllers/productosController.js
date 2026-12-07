@@ -25,7 +25,7 @@ async function resolverCategoria(valor) {
 }
 
 // GET /api/productos
-exports.obtenerProductos = async (req, res) => {
+const obtenerProductos = async (req, res) => {
   const filtro = {};
 
   if (req.query.categoria !== undefined) {
@@ -45,7 +45,7 @@ exports.obtenerProductos = async (req, res) => {
 };
 
 // GET /api/productos/:id
-exports.obtenerProductoPorId = async (req, res) => {
+const obtenerProductoPorId = async (req, res) => {
   const producto = await Producto.findById(req.params.id)
     .populate("categoria", "nombre");
 
@@ -59,7 +59,7 @@ exports.obtenerProductoPorId = async (req, res) => {
 };
 
 // POST /api/productos
-exports.crearProducto = async (req, res) => {
+const crearProducto = async (req, res) => {
   const { categoria, ...datosProducto } = req.body || {};
 
   if (categoria !== undefined) {
@@ -81,7 +81,7 @@ exports.crearProducto = async (req, res) => {
 };
 
 // PUT /api/productos/:id
-exports.actualizarProducto = async (req, res) => {
+const actualizarProducto = async (req, res) => {
   const datosActualizados = { ...(req.body || {}) };
 
   if (datosActualizados.categoria !== undefined) {
@@ -117,7 +117,7 @@ exports.actualizarProducto = async (req, res) => {
 };
 
 // DELETE /api/productos/:id
-exports.eliminarProducto = async (req, res) => {
+const eliminarProducto = async (req, res) => {
   const producto = await Producto.findByIdAndDelete(req.params.id);
 
   if (!producto) {
@@ -129,4 +129,12 @@ exports.eliminarProducto = async (req, res) => {
   res.status(200).json({
     mensaje: "Producto eliminado correctamente"
   });
+};
+
+module.exports = {
+  obtenerProductos,
+  obtenerProductoPorId,
+  crearProducto,
+  actualizarProducto,
+  eliminarProducto
 };

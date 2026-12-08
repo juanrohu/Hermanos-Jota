@@ -1,14 +1,9 @@
 const mongoose = require("mongoose");
 const Pedido = require("../models/Pedido");
 const Producto = require("../models/Producto");
+const { crearError } = require("../utils/crearError");
 
 const ID_VALIDO = /^[0-9a-fA-F]{24}$/;
-
-function crearError(status, mensaje) {
-  const error = new Error(mensaje);
-  error.status = status;
-  return error;
-}
 
 function normalizarCantidades(items) {
   if (!Array.isArray(items) || items.length === 0) {

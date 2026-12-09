@@ -8,6 +8,10 @@ function notFoundHandler(req, res, next) {
 
 // Manejador errores centralizado
 function errorHandler(err, req, res, next) {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "El cuerpo de la solicitud no es un JSON válido" });
+  }
+
   if (err.name === "ValidationError") {
     const mensaje = Object.values(err.errors).map((e) => e.message).join(", ");
     return res.status(400).json({ error: mensaje || "Datos inválidos" });

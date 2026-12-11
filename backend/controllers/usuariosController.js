@@ -2,27 +2,16 @@ const Usuario = require("../models/Usuario");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-const registro = async (req, res) => {
-  const { nombre, email, password } = req.body || {};
 
-  if (
-    typeof nombre !== "string" ||
-    typeof email !== "string" ||
-    typeof password !== "string" ||
-    !nombre.trim() ||
-    !email.trim() ||
-    !password
-  ) {
-    return res.status(400).json({
-      error: "Nombre, email y contraseña son obligatorios"
-    });
-  }
+const registro = async (req, res) => {
+  const { nombre, email, password } = req.body;
+
 
   const passwordHash = await bcrypt.hash(password, 10);
 
   const usuario = await Usuario.create({
-    nombre: nombre.trim(),
-    email: email.trim().toLowerCase(),
+    nombre: nombre,
+    email: email,
     password: passwordHash
   });
 
@@ -30,20 +19,9 @@ const registro = async (req, res) => {
 };
 
 const login = async (req, res) => {
-  const { email, password } = req.body || {};
+  const { email, password } = req.body;
 
-  if (
-    typeof email !== "string" ||
-    typeof password !== "string" ||
-    !email.trim() ||
-    !password
-  ) {
-    return res.status(400).json({
-      error: "Email y contraseña son obligatorios"
-    });
-  }
-
-  const usuario = await Usuario.findOne({ email: email.trim().toLowerCase() }).select("+password");
+  const usuario = await Usuario.findOne({ email: email }).select("+password");
 
   if (!usuario) {
     return res.status(401).json({

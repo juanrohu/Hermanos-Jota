@@ -1,5 +1,6 @@
 // Manejar error 404
 const { crearError } = require("../utils/crearError");
+const { ZodError } = require("zod");
 
 function notFoundHandler(req, res, next) {
   const error = crearError(404, `Ruta no encontrada: ${req.originalUrl}`);
@@ -23,6 +24,11 @@ function errorHandler(err, req, res, next) {
 
   if (err.code === 11000) {
     return res.status(409).json({ error: "Ya existe un registro con ese valor" });
+  }
+
+  if (err instanceof ZodError) {
+    const mensaje = err.issues.map((e) => e.message).join(", ");
+    return res.status(400).json({ error: mensaje || "Datos inválidos" });
   }
 
   const statusCode = err.status || err.statusCode || 500;
